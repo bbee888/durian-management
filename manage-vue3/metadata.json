@@ -1,0 +1,5 @@
+{
+  "name": "DurianSort Data Management",
+  "description": "A comprehensive data management interface for the Durian Sorting System, featuring inventory tracking, Excel operations, and batch maintenance.",
+  "requestFramePermissions": []
+}

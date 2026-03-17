@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#49ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#152210",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <title>Durian Sorting System - Batch Details</title>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Top Navigation Bar -->
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-3 bg-white dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+                <div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+                    <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                        <span class="material-symbols-outlined font-bold">grid_view</span>
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight tracking-tight">DurianSort Pro</h2>
+                </div>
+                <div class="flex flex-1 justify-end gap-6 items-center">
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+                        <a class="text-sm font-medium text-primary" href="#">History</a>
+                        <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Inventory</a>
+                    </nav>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex items-center justify-center rounded-lg h-10 bg-primary/10 hover:bg-primary/20 text-slate-900 dark:text-slate-100 px-3 transition-all">
+                            <span class="material-symbols-outlined text-[20px]">notifications</span>
+                        </button>
+                        <div
+                            class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-primary overflow-hidden">
+                            <img alt="User avatar" data-alt="User profile avatar illustration"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJBLUBYmJQUTAP8w5zFkfn3d0oKk7M25FAeBmNIT0hkN3o4ByVNtRDDJzeTUc7r6jPv-THMhHxs6yC5KVL5-oTTeajSf7SiyJAh_gDCgWJo8GkgsDNoihTagGqlMlYeQnqqtLjgfDnbUJmGvSKPWLeLLllEnv4M4MByLMvWnncgh3qxI1DjNAHMWl-Yx9Nd36OGFL_P4-islIED7oztzeEgAmz3k8vw9XK-BIQQuPjZfjfpr2__XKJBFJ5NlKYgUNjUKPnCegmSw" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <main class="flex flex-1 justify-center py-8">
+                <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 px-4 md:px-10">
+                    <!-- Title and Status Area -->
+                    <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center gap-3">
+                                <button
+                                    class="flex items-center justify-center rounded-lg h-8 w-8 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/20 hover:text-primary transition-all">
+                                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                                </button>
+                                <h1 class="text-3xl font-black leading-tight tracking-tight">Batch Details: #BT-99021
+                                </h1>
+                            </div>
+                            <div class="flex items-center gap-3 px-11">
+                                <span
+                                    class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Completed</span>
+                                <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Oct 24, 2023 •
+                                    14:20</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg h-11 px-4 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold text-sm transition-all hover:ring-2 hover:ring-primary/50">
+                                <span class="material-symbols-outlined text-[18px]">print</span>
+                                <span>Print Labels</span>
+                            </button>
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg h-11 px-4 bg-primary text-background-dark font-bold text-sm transition-all hover:scale-[1.02] active:scale-95">
+                                <span class="material-symbols-outlined text-[18px]">download</span>
+                                <span>Export Report</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Metrics Dashboard -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                        <div
+                            class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p
+                                class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                                Total Boxes</p>
+                            <div class="flex items-baseline gap-2">
+                                <p class="text-3xl font-black">45</p>
+                                <span class="text-primary text-xs font-bold">Units</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p
+                                class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                                Total Weight</p>
+                            <div class="flex items-baseline gap-2">
+                                <p class="text-3xl font-black">812.5</p>
+                                <span class="text-primary text-xs font-bold">kg</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p
+                                class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                                Avg Accuracy</p>
+                            <div class="flex items-baseline gap-2">
+                                <p class="text-3xl font-black text-primary">98.5%</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p
+                                class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                                Remaining</p>
+                            <div class="flex items-baseline gap-2">
+                                <p class="text-3xl font-black text-amber-500">12</p>
+                                <span class="text-amber-500 text-xs font-bold">Items</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Box Assignments Grid -->
+                    <div class="mb-12">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold leading-tight tracking-tight">Box Assignments</h2>
+                            <span class="text-sm font-medium text-slate-500">Showing 45 of 45 boxes</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Box Card 1 -->
+                            <div
+                                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-primary/50 transition-colors">
+                                <div
+                                    class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+                                    <div>
+                                        <p class="text-lg font-bold">Box #1</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">18,050g •
+                                            Target 18kg</p>
+                                    </div>
+                                    <span
+                                        class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase">Matched</span>
+                                </div>
+                                <div class="p-4">
+                                    <table class="w-full text-sm">
+                                        <thead>
+                                            <tr class="text-slate-400 text-left">
+                                                <th class="font-medium pb-2">Item ID</th>
+                                                <th class="font-medium pb-2 text-right">Weight</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">A001</td>
+                                                <td class="py-2 text-right">3,005g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">B042</td>
+                                                <td class="py-2 text-right">2,980g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">C112</td>
+                                                <td class="py-2 text-right">3,015g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">A089</td>
+                                                <td class="py-2 text-right">3,025g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">D055</td>
+                                                <td class="py-2 text-right">2,995g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">B077</td>
+                                                <td class="py-2 text-right">3,030g</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Box Card 2 -->
+                            <div
+                                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-primary/50 transition-colors">
+                                <div
+                                    class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+                                    <div>
+                                        <p class="text-lg font-bold">Box #2</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">17,980g •
+                                            Target 18kg</p>
+                                    </div>
+                                    <span
+                                        class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase">Matched</span>
+                                </div>
+                                <div class="p-4">
+                                    <table class="w-full text-sm">
+                                        <thead>
+                                            <tr class="text-slate-400 text-left">
+                                                <th class="font-medium pb-2">Item ID</th>
+                                                <th class="font-medium pb-2 text-right">Weight</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">A203</td>
+                                                <td class="py-2 text-right">2,990g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">C012</td>
+                                                <td class="py-2 text-right">3,010g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">D099</td>
+                                                <td class="py-2 text-right">2,995g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">B054</td>
+                                                <td class="py-2 text-right">3,000g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">A143</td>
+                                                <td class="py-2 text-right">2,985g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">C088</td>
+                                                <td class="py-2 text-right">3,000g</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Box Card 3 -->
+                            <div
+                                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-primary/50 transition-colors">
+                                <div
+                                    class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+                                    <div>
+                                        <p class="text-lg font-bold">Box #3</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">18,100g •
+                                            Target 18kg</p>
+                                    </div>
+                                    <span
+                                        class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase">Matched</span>
+                                </div>
+                                <div class="p-4">
+                                    <table class="w-full text-sm">
+                                        <thead>
+                                            <tr class="text-slate-400 text-left">
+                                                <th class="font-medium pb-2">Item ID</th>
+                                                <th class="font-medium pb-2 text-right">Weight</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">B102</td>
+                                                <td class="py-2 text-right">3,050g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">D021</td>
+                                                <td class="py-2 text-right">3,010g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">A098</td>
+                                                <td class="py-2 text-right">3,020g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">C045</td>
+                                                <td class="py-2 text-right">3,005g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">B012</td>
+                                                <td class="py-2 text-right">3,000g</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2 font-mono text-primary">D111</td>
+                                                <td class="py-2 text-right">3,015g</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-center">
+                            <button class="text-primary text-sm font-bold flex items-center gap-2 hover:underline">
+                                Load More Boxes <span
+                                    class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Unassigned Items Section -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl border border-amber-200 dark:border-amber-900/30 overflow-hidden shadow-sm mb-12">
+                        <div
+                            class="p-6 border-b border-amber-100 dark:border-amber-900/20 bg-amber-50/50 dark:bg-amber-900/10 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-amber-500">warning</span>
+                                <div>
+                                    <h2 class="text-xl font-bold leading-tight tracking-tight">Unassigned Items</h2>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Items that could not be
+                                        grouped into a 6-piece box.</p>
+                                </div>
+                            </div>
+                            <span
+                                class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase">12
+                                Items Left</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X092</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,450g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X113</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,510g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X005</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">3,400g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X084</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,200g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X221</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,880g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X119</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">3,050g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X301</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,990g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X044</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,100g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X212</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">3,120g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X156</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,600g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X099</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">3,100g</p>
+                                </div>
+                                <div
+                                    class="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+                                    <p class="text-xs text-slate-400 font-bold mb-1">ID: X332</p>
+                                    <p class="text-lg font-black text-slate-700 dark:text-slate-200">2,750g</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 text-center">
+                            <button
+                                class="text-sm font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors">Assign
+                                to Secondary Market</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="border-t border-primary/10 py-10 px-6 bg-white dark:bg-background-dark/30">
+                <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="size-6 bg-primary/20 rounded-md flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-[16px]">grid_view</span>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">DurianSort Pro System
+                            v2.4.0</p>
+                    </div>
+                    <div class="flex gap-8">
+                        <a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Support</a>
+                        <a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Settings</a>
+                        <a class="text-xs text-slate-400 hover:text-primary transition-colors" href="#">Privacy
+                            Policy</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>
