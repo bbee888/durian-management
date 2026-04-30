@@ -6,7 +6,7 @@ from app.schemas import HardwareControlRequest, ResponseModel
 from app.dependencies import get_current_user
 from datetime import datetime
 
-router = APIRouter(prefix="/api/hardware", tags=["硬件控制"])
+router = APIRouter(prefix="/hardware", tags=["硬件控制"])
 
 @router.post("/control-led", response_model=ResponseModel)
 def control_led(

@@ -19,13 +19,18 @@
     "@vueuse/core": "^14.2.1",
     "axios": "^1.13.6",
     "element-plus": "^2.13.3",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
     "lodash": "^4.17.23",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "nprogress": "^0.2.0",
     "pinia": "^3.0.4",
+    "remixicon": "^4.9.1",
     "vue": "^3.5.13",
-    "vue-router": "^4.6.4"
+    "vue-i18n": "^9.14.4",
+    "vue-router": "^4.6.4",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/nprogress": "^0.2.3",

@@ -4,7 +4,9 @@ import App from './App.vue';
 import router from './router';
 import elementPlus from './plugins/element-plus';
 import nprogress from './plugins/nprogress';
+import i18n from './locales';
 import './index.css';
+import 'remixicon/fonts/remixicon.css';
 
 // 创建Vue应用
 const app = createApp(App);
@@ -15,6 +17,9 @@ app.use(pinia);
 
 //安装路由
 app.use(router);
+
+//安装i18n
+app.use(i18n);
 
 //安装Element Plus
 app.use(elementPlus);

@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
-from sqlalchemy import and_, or_
+from sqlalchemy import and_, or_, func
 from app.database import get_db
-from app.models import User, Durian, SortingBatch
+from app.models import Durian, SortingBatch, User
 from app.schemas import DurianAddRequest, DurianUpdateRequest, DurianDeleteRequest, ResponseModel, DurianListResponse, BatchUploadResponse
 from app.dependencies import get_current_user
 from datetime import datetime
@@ -13,7 +13,7 @@ import pandas as pd
 from io import BytesIO
 import uuid
 
-router = APIRouter(prefix="/api/durian", tags=["榴莲数据"])
+router = APIRouter(prefix="/durian", tags=["榴莲数据"])
 
 @router.post("/add", response_model=ResponseModel)
 def add_durian(
@@ -29,14 +29,14 @@ def add_durian(
         )
     
     batch = db.query(SortingBatch).filter(
-        SortingBatch.user_id == current_user.id,
+        SortingBatch.user_id == 1,
         SortingBatch.status == 1
     ).first()
     
     if not batch:
         batch_no = f"BAT-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:8].upper()}"
         batch = SortingBatch(
-            user_id=current_user.id,
+            user_id=1,
             batch_no=batch_no,
             status=1
         )
@@ -46,6 +46,7 @@ def add_durian(
     
     new_durian = Durian(
         batch_id=batch.id,
+        user_id=current_user.id,
         serial_no=request.id,
         weight=request.weight,
         current_slot_code=f"{request.led_port}" if request.led_port else None,
@@ -82,14 +83,14 @@ async def batch_upload(
                 )
         
         batch = db.query(SortingBatch).filter(
-            SortingBatch.user_id == current_user.id,
+            SortingBatch.user_id == 1,
             SortingBatch.status == 1
         ).first()
         
         if not batch:
             batch_no = f"BAT-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:8].upper()}"
             batch = SortingBatch(
-                user_id=current_user.id,
+                user_id=1,
                 batch_no=batch_no,
                 status=1
             )
@@ -119,6 +120,7 @@ async def batch_upload(
                 
                 new_durian = Durian(
                     batch_id=batch.id,
+                    user_id=current_user.id,
                     serial_no=durian_id,
                     weight=weight,
                     current_slot_code=led_port if led_port else None,
@@ -180,47 +182,57 @@ def get_durian_list(
     is_packed: Optional[int] = None,
     grade: Optional[str] = None,
     origin: Optional[str] = None,
+    batch_no: Optional[str] = None,
+    status: Optional[int] = None,
     start_time: Optional[str] = None,
     end_time: Optional[str] = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    query = db.query(Durian).join(SortingBatch).filter(
-        SortingBatch.user_id == current_user.id
-    )
-    
+    query = db.query(Durian).filter(Durian.user_id == current_user.id)
+
     if is_packed is not None:
         query = query.filter(Durian.status == (3 if is_packed == 1 else 1))
-    
+
+    if grade or origin or batch_no:
+        # 需要关联批次表查询
+        query = query.join(SortingBatch)
+
     if grade:
         query = query.filter(SortingBatch.fruit_type == grade)
-    
+
     if origin:
         query = query.filter(SortingBatch.origin == origin)
-    
+
+    if batch_no:
+        query = query.filter(SortingBatch.batch_no == batch_no)
+
+    if status is not None:
+        query = query.filter(Durian.status == status)
+
     if start_time:
-        start_datetime = datetime.strptime(start_time, "%Y-%m-%d")
-        query = query.filter(Durian.created_at >= start_datetime)
-    
+        query = query.filter(func.date(Durian.created_at) >= start_time)
+
     if end_time:
-        end_datetime = datetime.strptime(end_time, "%Y-%m-%d")
-        query = query.filter(Durian.created_at <= end_datetime)
-    
+        query = query.filter(func.date(Durian.created_at) <= end_time)
+
     total = query.count()
     durians = query.offset((page - 1) * size).limit(size).all()
     
     durian_list = []
     for durian in durians:
+        status_map = {1: "待分拣", 2: "分拣中", 3: "已装箱", 4: "异常"}
         durian_list.append({
-            "id": durian.serial_no,
+            "id": durian.id,
+            "batch_no": durian.batch.batch_no if durian.batch else "",
+            "serial_no": durian.serial_no,
             "weight": float(durian.weight),
-            "grade": durian.batch.fruit_type if durian.batch else "",
+            "fruit_type": durian.batch.fruit_type if durian.batch else "",
             "origin": durian.batch.origin if durian.batch else "",
-            "led_ip": None,
-            "led_port": durian.current_slot_code,
-            "is_packed": 1 if durian.status == 3 else 0,
-            "is_led_on": 0,
-            "upload_time": durian.created_at.strftime("%Y-%m-%d %H:%M:%S")
+            "status": status_map.get(durian.status, "未知"),
+            "group_id": durian.group_id,
+            "is_locked": "是" if durian.is_locked else "否",
+            "created_at": durian.created_at.strftime("%Y-%m-%d %H:%M:%S") if durian.created_at else ""
         })
     
     return ResponseModel(
@@ -245,11 +257,12 @@ def update_durian(
             detail="榴莲不存在"
         )
     
+    # 验证权限
     batch = db.query(SortingBatch).filter(SortingBatch.id == durian.batch_id).first()
     if not batch or batch.user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="无权限修改"
+            detail="无权限操作"
         )
     
     if request.weight is not None:
@@ -282,7 +295,13 @@ def delete_durian(
     
     for durian in durians:
         batch = db.query(SortingBatch).filter(SortingBatch.id == durian.batch_id).first()
-        if batch and batch.user_id == current_user.id:
+        if batch:
+            # 验证权限
+            if batch.user_id != current_user.id:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="无权限删除"
+                )
             batch.total_count -= 1
             db.delete(durian)
     
@@ -304,16 +323,18 @@ def export_durian(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    query = db.query(Durian).join(SortingBatch).filter(
-        SortingBatch.user_id == current_user.id
-    )
-    
+    query = db.query(Durian).filter(Durian.user_id == current_user.id)
+
     if is_packed is not None:
         query = query.filter(Durian.status == (3 if is_packed == 1 else 1))
-    
+
+    if grade or origin:
+        # 需要关联批次表查询
+        query = query.join(SortingBatch)
+
     if grade:
         query = query.filter(SortingBatch.fruit_type == grade)
-    
+
     if origin:
         query = query.filter(SortingBatch.origin == origin)
     

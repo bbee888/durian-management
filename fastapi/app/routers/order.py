@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 import uuid
 
-router = APIRouter(prefix="/api/order", tags=["订单续费"])
+router = APIRouter(prefix="/order", tags=["订单续费"])
 
 PACKAGE_PRICES = {
     "basic": 299.00,

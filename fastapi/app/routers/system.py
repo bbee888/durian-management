@@ -6,7 +6,7 @@ from app.schemas import ResponseModel
 from app.dependencies import get_current_user
 from datetime import datetime
 
-router = APIRouter(prefix="/api/system", tags=["系统日志"])
+router = APIRouter(prefix="/system", tags=["系统日志"])
 
 @router.get("/log", response_model=ResponseModel)
 def get_system_log(

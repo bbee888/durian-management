@@ -19,25 +19,34 @@ def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="无效的认证令牌"
         )
-    
-    user_id: Optional[int] = payload.get("sub")
-    if user_id is None:
+
+    user_id_str: Optional[str] = payload.get("sub")
+    if user_id_str is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="无效的认证令牌"
         )
-    
+
+    # 将字符串转换为整数
+    try:
+        user_id = int(user_id_str)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="无效的认证令牌"
+        )
+
     user = db.query(User).filter(User.id == user_id).first()
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="用户不存在"
         )
-    
+
     if user.account_status != 1:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="账号已被禁用"
         )
-    
+
     return user
