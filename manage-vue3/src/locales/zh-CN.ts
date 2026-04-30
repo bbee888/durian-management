@@ -33,11 +33,26 @@ export default {
   index: {
     enterSystem: '进入系统',
     costCalculator: '成本核算计算器',
+    costCalculatorDesc: '精准计算榴莲采购成本，支持多币种换算',
     receiveSystem: '收货管理系统',
+    receiveSystemDesc: '高效管理榴莲收货流程，实时记录数据',
     packingSystem: '装箱分拣系统',
+    packingSystemDesc: '智能算法优化装箱方案，提升装载效率',
     loadingSystem: '装车辅助系统',
+    loadingSystemDesc: '3D可视化装车辅助，优化空间利用',
     aboutUs: '关于我们',
-    contactUs: '联系我们'
+    contactUs: '联系我们',
+    welcome: '欢迎使用',
+    systemTitle: '榴莲管理系统',
+    systemDesc: '专业的榴莲供应链管理解决方案，助力企业高效运营',
+    featuresTitle: '核心优势',
+    featureFast: '高效便捷',
+    featureFastDesc: '简洁直观的操作界面，快速上手',
+    featureSecure: '安全可靠',
+    featureSecureDesc: '数据加密存储，保障信息安全',
+    featureEfficient: '智能高效',
+    featureEfficientDesc: 'AI算法优化，提升工作效率',
+    copyright: '© 2024 榴莲管理系统 版权所有'
   },
   login: {
     title: '登录',

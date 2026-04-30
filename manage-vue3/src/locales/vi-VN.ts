@@ -33,11 +33,26 @@ export default {
   index: {
     enterSystem: 'Vào hệ thống',
     costCalculator: 'Máy tính chi phí',
+    costCalculatorDesc: 'Tính toán chi phí mua sầu riêng một cách chính xác, hỗ trợ chuyển đổi nhiều loại tiền tệ',
     receiveSystem: 'Hệ thống quản lý nhận hàng',
+    receiveSystemDesc: 'Quản lý quy trình nhận hàng sầu riêng một cách hiệu quả, ghi nhận dữ liệu thời gian thực',
     packingSystem: 'Hệ thống đóng gói phân loại',
+    packingSystemDesc: 'Thuật toán trí tuệ nhân tạo tối ưu hóa phương án đóng gói, nâng cao hiệu quả chở hàng',
     loadingSystem: 'Hệ thống hỗ trợ xếp hàng',
+    loadingSystemDesc: 'Hỗ trợ xếp hàng trực quan 3D, tối ưu hóa sử dụng không gian',
     aboutUs: 'Về chúng tôi',
-    contactUs: 'Liên hệ chúng tôi'
+    contactUs: 'Liên hệ chúng tôi',
+    welcome: 'Chào mừng',
+    systemTitle: 'Hệ thống quản lý sầu riêng',
+    systemDesc: 'Giải pháp quản lý chuỗi cung ứng sầu riêng chuyên nghiệp, hỗ trợ doanh nghiệp vận hành hiệu quả',
+    featuresTitle: 'Ưu tiên cốt lõi',
+    featureFast: 'Hiệu quả và thuận tiện',
+    featureFastDesc: 'Giao diện trực quan, dễ sử dụng, nhanh chóng bắt đầu',
+    featureSecure: 'An toàn và đáng tin cậy',
+    featureSecureDesc: 'Dữ liệu được mã hóa lưu trữ, bảo vệ thông tin an toàn',
+    featureEfficient: 'Thông minh và hiệu quả',
+    featureEfficientDesc: 'Thuật toán AI tối ưu hóa, nâng cao hiệu suất làm việc',
+    copyright: '© 2024 Hệ thống quản lý sầu riêng. Tất cả quyền được bảo lưu'
   },
   login: {
     title: 'Đăng nhập',
